@@ -1,0 +1,593 @@
+/* ==========================================================================
+   Neo for Jellyfin: streaming-style theme
+   Presentation only. No API changes, so every client app keeps working.
+   Palette "late show": plum night + projector amber
+   ========================================================================== */
+
+:root {
+  --neo-bg:        #14111c;   /* the theatre: near black with a plum cast */
+  --neo-surface:   #1e1a29;   /* surfaces, dialogs */
+  --neo-raised:    #2a253a;   /* hover, inputs */
+  --neo-line:      #3a3450;   /* focus and form edges only */
+  --neo-text:      #f3eff9;
+  --neo-muted:     #aaa3bd;
+  --neo-amber:     #f4b740;   /* projector light: focus, progress, primary action */
+  --neo-amber-ink: #241a05;   /* text on amber */
+  --neo-rose:      #ff6b8b;   /* "new" / unwatched only */
+  --neo-radius-card: 10px;
+  --neo-radius-ctl:  999px;
+  --neo-ease: cubic-bezier(.2,.7,.2,1);
+}
+
+/* ---------- Base surface & type ---------- */
+html { background-color: var(--neo-bg); }
+html, html.layout-desktop, html.layout-mobile, html.layout-tv { background-color: var(--neo-bg) !important; }
+body { color: var(--neo-text); }
+.backgroundContainer:not(.withBackdrop) {
+  background-color: var(--neo-bg) !important;
+}
+.backgroundContainer.withBackdrop { background-color: transparent !important; }
+body {
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+}
+.backgroundContainer.withBackdrop {
+  background:
+    linear-gradient(90deg, rgba(20,17,28,.85) 0%, rgba(20,17,28,.3) 50%, rgba(20,17,28,0) 100%),
+    linear-gradient(180deg, rgba(20,17,28,0) 0%, rgba(20,17,28,.55) 60%, var(--neo-bg) 95%) !important;
+}
+::selection { background: var(--neo-amber); color: var(--neo-amber-ink); }
+
+/* Scrollbars */
+* { scrollbar-color: var(--neo-raised) transparent; scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--neo-raised); border-radius: 10px; border: 2px solid var(--neo-bg); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- Header ---------- */
+.skinHeader,
+.skinHeader.semiTransparent,
+.skinHeader-withBackground {
+  background: linear-gradient(180deg, rgba(20,17,28,.96) 0%, rgba(20,17,28,.78) 60%, rgba(20,17,28,0) 100%) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none !important;
+  color: var(--neo-text);
+}
+.skinHeader.neo-scrolled {
+  background: rgba(20,17,28,.94) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+.pageTitle { font-weight: 700; letter-spacing: -.01em; }
+.pageTitleWithDefaultLogo { filter: saturate(.9); }
+
+/* Top tabs as pills */
+.headerTabs .emby-tabs-slider { gap: .25em; }
+.emby-tab-button {
+  color: var(--neo-muted) !important;
+  border-radius: var(--neo-radius-ctl);
+  padding: .55em 1.05em !important;
+  font-weight: 600;
+  transition: background-color .2s, color .2s;
+}
+.emby-tab-button:hover { color: var(--neo-text) !important; background: rgba(255,255,255,.06); }
+.emby-tab-button-active,
+.emby-tab-button.emby-button-focusfriendly:focus {
+  color: var(--neo-amber-ink) !important;
+  background: var(--neo-amber) !important;
+}
+.emby-tab-button-active .emby-button-foreground { color: inherit; }
+.emby-tabs-slider .emby-tab-button::after,
+.emby-tab-button-active::after { display: none !important; }
+
+/* ---------- Side drawer ---------- */
+.mainDrawer {
+  background: var(--neo-surface) !important;
+  box-shadow: 12px 0 40px rgba(0,0,0,.45) !important;
+}
+.mainDrawer-scrollContainer { padding-top: .5em; }
+.navMenuOption {
+  border-radius: 10px;
+  margin: 2px 10px !important;
+  padding: .75em 1em !important;
+  color: var(--neo-muted) !important;
+  font-weight: 500;
+}
+.navMenuOption:hover { background: var(--neo-raised) !important; color: var(--neo-text) !important; }
+.navMenuOption-selected {
+  background: rgba(244,183,64,.14) !important;
+  color: var(--neo-amber) !important;
+}
+.navMenuOption-selected .navMenuOptionIcon { color: var(--neo-amber); }
+.sidebarHeader { color: var(--neo-muted); font-weight: 600; padding-left: 1.6em !important; letter-spacing: 0; }
+.sidebarDivider { opacity: 0; height: .6em; }
+
+/* ---------- Row titles ---------- */
+.sectionTitle,
+.sectionTitle-cards {
+  font-size: 1.3em !important;
+  font-weight: 700 !important;
+  letter-spacing: -.01em;
+  color: var(--neo-text) !important;
+}
+.sectionTitleContainer { margin-bottom: .35em !important; }
+.sectionTitleTextButton .material-icons,
+.sectionTitleTextButton .sectionTitle-cards + .material-icons { color: var(--neo-amber); }
+.verticalSection { margin-bottom: 1.4em !important; }
+.homeSectionsContainer { padding-top: .5em; }
+
+/* ---------- Cards (posters, thumbs) ---------- */
+.cardBox {
+  margin: .5em !important;
+  border-radius: var(--neo-radius-card);
+}
+.cardScalable,
+.cardImageContainer,
+.cardContent,
+.cardOverlayContainer {
+  border-radius: var(--neo-radius-card) !important;
+}
+.cardScalable {
+  overflow: hidden;
+  background: var(--neo-surface);
+  box-shadow: 0 10px 24px -14px rgba(0,0,0,.8);
+  transition: transform .28s var(--neo-ease), box-shadow .28s var(--neo-ease);
+}
+.cardImageContainer.defaultCardBackground,
+.defaultCardBackground0, .defaultCardBackground1, .defaultCardBackground2,
+.defaultCardBackground3, .defaultCardBackground4, .defaultCardBackground5 {
+  background: linear-gradient(160deg, #2e2842, #1b1726) !important;
+  color: var(--neo-muted) !important;
+}
+
+/* Hover/focus: the projector light hits the poster */
+@media (hover: hover) {
+  .layout-desktop .card:hover .cardScalable {
+    transform: translateY(-4px) scale(1.035);
+    box-shadow: 0 22px 40px -18px rgba(0,0,0,.9), 0 0 0 2px var(--neo-amber);
+  }
+}
+.card:focus .cardScalable,
+.card.show-focus:focus .cardScalable,
+.layout-tv .card:focus .cardScalable {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 3px var(--neo-amber), 0 22px 40px -18px rgba(0,0,0,.9) !important;
+}
+.card:focus { outline: none; }
+.card.show-focus:focus .cardBox,
+.card.show-animation:focus > .cardBox { transform: none !important; }
+
+/* Hover overlay */
+.cardOverlayContainer {
+  background: linear-gradient(180deg, rgba(20,17,28,0) 35%, rgba(20,17,28,.85) 100%) !important;
+}
+.cardOverlayButton { color: var(--neo-text) !important; }
+.cardOverlayButton-br .cardOverlayButton:hover,
+.cardOverlayFab-primary {
+  background: var(--neo-amber) !important;
+  color: var(--neo-amber-ink) !important;
+}
+
+/* Text under cards */
+.cardText { color: var(--neo-muted); font-size: .86em; }
+.cardText-first, .cardText-first a { color: var(--neo-text) !important; font-weight: 600; }
+.cardFooter { padding-top: .15em; }
+.cardFooter-transparent .cardText { text-shadow: none; }
+
+/* Progress and indicators */
+.itemProgressBar {
+  background: rgba(255,255,255,.18) !important;
+  height: 4px !important;
+  border-radius: 4px;
+  margin: 0 8px 8px !important;
+  overflow: hidden;
+}
+.itemProgressBarForeground { background: var(--neo-amber) !important; border-radius: 4px; }
+.playedIndicator, .countIndicator {
+  background: var(--neo-amber) !important;
+  color: var(--neo-amber-ink) !important;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0,0,0,.4);
+}
+.indicator.missingIndicator, .unairedIndicator { background: var(--neo-raised) !important; }
+
+/* ---------- Buttons ---------- */
+.raised,
+.button-submit,
+.emby-button.raised {
+  border-radius: var(--neo-radius-ctl) !important;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none !important;
+}
+.raised:not(.button-submit) { background: var(--neo-raised) !important; color: var(--neo-text) !important; }
+.raised:not(.button-submit):hover { background: #363049 !important; }
+.button-submit,
+.emby-button.button-submit {
+  background: var(--neo-amber) !important;
+  color: var(--neo-amber-ink) !important;
+}
+.button-submit:hover { background: #ffc85c !important; }
+.button-link, a.button-link { color: var(--neo-amber) !important; }
+.emby-button:focus-visible,
+.paper-icon-button-light:focus-visible,
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--neo-amber) !important;
+  outline-offset: 2px;
+}
+.paper-icon-button-light:hover:not(:disabled) { color: var(--neo-amber); background: rgba(255,255,255,.06); }
+
+/* ---------- Forms ---------- */
+.emby-input, .emby-textarea, .emby-select-withcolor, .emby-select {
+  background: var(--neo-raised) !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  color: var(--neo-text) !important;
+}
+.emby-input:focus, .emby-textarea:focus, .emby-select-withcolor:focus {
+  border-color: var(--neo-amber) !important;
+  box-shadow: 0 0 0 3px rgba(244,183,64,.22);
+}
+.inputLabel, .selectLabel, .textareaLabel { color: var(--neo-muted); }
+.inputLabelFocused, .selectLabelFocused, .textareaLabelFocused { color: var(--neo-amber) !important; }
+.emby-checkbox:checked + span + .checkboxOutline,
+.emby-checkbox:checked + .checkboxLabel + .checkboxOutline { background: var(--neo-amber) !important; border-color: var(--neo-amber) !important; }
+.emby-checkbox:checked + span + .checkboxOutline .checkboxIcon-checked { color: var(--neo-amber-ink) !important; }
+.emby-checkbox:focus + span + .checkboxOutline { border-color: var(--neo-amber) !important; }
+.mdl-slider::-webkit-slider-thumb { background: var(--neo-amber) !important; }
+.mdl-slider-background-lower { background: var(--neo-amber) !important; }
+.emby-toggle:checked { background: rgba(244,183,64,.5) !important; }
+.emby-toggle:checked::after { background: var(--neo-amber) !important; }
+
+/* ---------- Dialogs, menus, lists ---------- */
+.dialog, .formDialog, .actionSheet, .focuscontainer.dialog {
+  background: var(--neo-surface) !important;
+  color: var(--neo-text);
+  border-radius: 16px !important;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.85) !important;
+}
+.dialog.dialog-fullscreen, .formDialog.dialog-fullscreen { border-radius: 0 !important; }
+.formDialogHeader { background: transparent !important; }
+.formDialogFooter { background: linear-gradient(0deg, var(--neo-surface) 70%, transparent) !important; border-top: 0 !important; }
+.actionSheetMenuItem { border-radius: 8px; }
+.actionSheetMenuItem:hover { background: var(--neo-raised) !important; }
+.dialogBackdropOpened { background: rgba(8,6,14,.7) !important; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.listItem { border-radius: 10px; }
+.listItem-border { border-bottom-color: rgba(255,255,255,.05) !important; }
+.listItem:hover { background: rgba(255,255,255,.04); }
+.toast { background: var(--neo-raised) !important; color: var(--neo-text) !important; border-radius: 12px !important; }
+.paperList, .visualCardBox { background: var(--neo-surface) !important; border-radius: 12px !important; }
+
+/* ---------- Detail page: the stage ---------- */
+.itemBackdrop {
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+}
+.detailPagePrimaryContainer,
+.detailRibbon {
+  background: transparent !important;
+}
+.detailLogo { filter: drop-shadow(0 6px 30px rgba(0,0,0,.6)); }
+.nameContainer .itemName:not(.originalTitle) {
+  font-size: clamp(1.7rem, 2.6vw, 2.6rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.02em;
+  line-height: 1.1 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  max-width: 22em;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0,0,0,.6);
+  margin-bottom: .1em !important;
+}
+.nameContainer .itemName.originalTitle {
+  font-size: 1.05rem !important;
+  font-weight: 400 !important;
+  color: var(--neo-muted) !important;
+  white-space: normal !important;
+  margin: 0 0 .4em !important;
+}
+.nameContainer .parentName { color: var(--neo-amber); font-weight: 600; }
+.itemMiscInfo, .itemMiscInfo-primary { color: var(--neo-muted); }
+.mediaInfoOfficialRating, .mediaInfoText {
+  border: 1px solid var(--neo-line) !important;
+  border-radius: 6px !important;
+  background: transparent !important;
+}
+.starRatingContainer .starIcon { color: var(--neo-amber) !important; }
+.overview-text, .itemOverview {
+  max-width: 68ch;
+  line-height: 1.6;
+  color: #d9d3e6;
+}
+.detailImageContainer .card .cardScalable { box-shadow: 0 24px 50px -20px rgba(0,0,0,.95); }
+
+/* Main actions: play is the one loud button */
+.mainDetailButtons { gap: .5em; flex-wrap: wrap; }
+.mainDetailButtons .detailButton,
+.mainDetailButtons .button-flat {
+  background: rgba(255,255,255,.1) !important;
+  border-radius: var(--neo-radius-ctl) !important;
+  color: var(--neo-text) !important;
+  margin: 0 !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.mainDetailButtons .detailButton:hover { background: rgba(255,255,255,.18) !important; }
+.mainDetailButtons .btnPlay,
+.mainDetailButtons .btnResume {
+  background: var(--neo-amber) !important;
+  color: var(--neo-amber-ink) !important;
+}
+.mainDetailButtons .btnPlay:hover,
+.mainDetailButtons .btnResume:hover { background: #ffc85c !important; }
+.detailButton-content .material-icons { color: inherit; }
+.itemDetailsGroup .label, .detailsGroupItem .label { color: var(--neo-muted); }
+.itemDetailPage .itemTags a, .itemDetailPage .itemExternalLinks a,
+.itemDetailPage .itemDetailsGroup a, .itemDetailPage .tagline + * a {
+  color: #d9d3e6 !important;
+  text-decoration: none;
+}
+.itemDetailPage .itemTags a:hover, .itemDetailPage .itemExternalLinks a:hover,
+.itemDetailPage .itemDetailsGroup a:hover { color: var(--neo-amber) !important; text-decoration: underline; }
+.itemDetailPage .tagline { color: #fff; font-weight: 600; font-size: 1.1em; }
+.detailVerticalSection .sectionTitle { font-size: 1.25em !important; }
+
+/* Season / episode list */
+.listItemImage { border-radius: 8px; overflow: hidden; }
+.listItem .listItemBodyText:first-child { color: var(--neo-text); font-weight: 600; }
+
+/* "My media": library images already carry the name, so the caption only shows when there is no image */
+.homePage .section0 .cardBox:has(.cardImageContainer.coveredImage) > .cardText,
+.homePage .section0 .cardBox:has(.cardImageContainer.coveredImage) > .cardFooter { display: none; }
+/* No image (e.g. Live TV): name inside the tile so the row keeps one height */
+.homePage .section0 .cardBox:has(.defaultCardBackground) { position: relative; }
+.homePage .section0 .cardBox:has(.defaultCardBackground) > .cardText {
+  position: absolute; left: 0; right: 0; bottom: 18%;
+  color: var(--neo-text); font-weight: 700; font-size: 1.05em;
+  pointer-events: none;
+}
+
+/* ---------- Login ---------- */
+#loginPage {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(244,183,64,.16), transparent 60%),
+    radial-gradient(900px 500px at 100% 100%, rgba(255,107,139,.08), transparent 60%),
+    var(--neo-bg) !important;
+}
+#loginPage .padded-left.padded-right,
+#loginPage .readOnlyContent,
+#loginPage form {
+  max-width: 26em;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+#loginPage .manualLoginForm,
+#loginPage .visualLoginForm {
+  background: rgba(30,26,41,.82);
+  border-radius: 20px;
+  padding: 2em 1.8em !important;
+  box-shadow: 0 40px 90px -30px rgba(0,0,0,.9);
+}
+#loginPage h1, #loginPage .sectionTitle {
+  font-size: 1.9em !important;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  text-align: left;
+}
+#loginPage .emby-button.raised:not(.button-submit) { background: transparent !important; color: var(--neo-muted) !important; }
+#loginPage .emby-button.raised:not(.button-submit):hover { color: var(--neo-text) !important; background: rgba(255,255,255,.06) !important; }
+
+/* ---------- Newer React/MUI parts (library toolbar, menus, dashboard) ---------- */
+html .emby-button.navMenuOption.navMenuOption-selected,
+html a.navMenuOption.navMenuOption-selected {
+  background: rgba(244,183,64,.14) !important;
+  color: var(--neo-amber) !important;
+}
+.MuiButton-containedPrimary,
+.MuiFab-primary,
+.MuiToggleButton-root.Mui-selected.MuiToggleButton-primary {
+  background-color: var(--neo-amber) !important;
+  color: var(--neo-amber-ink) !important;
+  box-shadow: none !important;
+}
+.MuiButton-containedPrimary:hover, .MuiFab-primary:hover { background-color: #ffc85c !important; }
+.MuiButton-root { border-radius: var(--neo-radius-ctl) !important; text-transform: none !important; font-weight: 600 !important; }
+.MuiButton-textPrimary, .MuiButton-outlinedPrimary,
+.MuiIconButton-colorPrimary, .MuiSvgIcon-colorPrimary,
+.MuiLink-root, .MuiTab-root.Mui-selected,
+.MuiCheckbox-colorPrimary.Mui-checked, .MuiRadio-colorPrimary.Mui-checked,
+.MuiButton-textPrimary .MuiButton-startIcon { color: var(--neo-amber) !important; }
+.MuiButton-outlinedPrimary { border-color: rgba(244,183,64,.5) !important; }
+.MuiButton-textPrimary:hover { background-color: rgba(244,183,64,.1) !important; }
+.MuiTabs-indicator, .MuiLinearProgress-barColorPrimary, .MuiSlider-thumbColorPrimary, .MuiSlider-trackColorPrimary,
+.MuiSwitch-colorPrimary.Mui-checked + .MuiSwitch-track { background-color: var(--neo-amber) !important; }
+.MuiSwitch-colorPrimary.Mui-checked { color: var(--neo-amber) !important; }
+.MuiSlider-colorPrimary, .MuiCircularProgress-colorPrimary { color: var(--neo-amber) !important; }
+.MuiMenuItem-root.Mui-selected, .MuiListItemButton-root.Mui-selected { background-color: rgba(244,183,64,.16) !important; }
+.MuiMenu-paper, .MuiPopover-paper, .MuiDialog-paper, .MuiDrawer-paper, .MuiAppBar-root {
+  background-color: var(--neo-surface) !important;
+  background-image: none !important;
+}
+.MuiMenu-paper, .MuiPopover-paper { border-radius: 12px !important; }
+.MuiDialog-paper { border-radius: 16px !important; }
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border-color: var(--neo-amber) !important; }
+.MuiInputLabel-root.Mui-focused, .MuiFormLabel-root.Mui-focused { color: var(--neo-amber) !important; }
+.MuiChip-colorPrimary { background-color: var(--neo-amber) !important; color: var(--neo-amber-ink) !important; }
+
+/* ---------- Player controls: accent color only ---------- */
+.videoOsdBottom .osdPositionSlider::-webkit-slider-thumb { background: var(--neo-amber) !important; }
+.mdl-slider-background-lower, .sliderBubble { background: var(--neo-amber) !important; }
+.sliderBubble { color: var(--neo-amber-ink) !important; }
+.nowPlayingBar { background: rgba(30,26,41,.96) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+
+/* ==========================================================================
+   Home screen hero (inserted by neo.js)
+   ========================================================================== */
+.neo-hero {
+  position: relative;
+  height: min(78vh, 760px);
+  min-height: 440px;
+  margin: calc(-1 * var(--neo-header-h, 0px)) 0 -6vh 0;
+  overflow: hidden;
+  color: #fff;
+  isolation: isolate;
+}
+/* Crossfade: the new slide sits on top and fades in over the old one, which stays fully visible
+   underneath, so there is no dark in-between frame. Gradient and text belong to each slide. */
+.neo-hero__slide {
+  position: absolute; inset: 0;
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.neo-hero__slide.is-leaving { opacity: 1; z-index: 1; }
+.neo-hero__slide.is-active {
+  opacity: 1; z-index: 2;
+  pointer-events: auto;
+  transition: opacity 1.2s cubic-bezier(.4,0,.2,1);
+}
+.neo-hero__img {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center 22%;
+  transform: scale(1.05);
+  transition: transform 10s linear;
+}
+.neo-hero__slide.is-active .neo-hero__img { transform: scale(1); }
+.neo-hero__slide.is-leaving .neo-hero__img { transition: none; }
+.neo-hero__img::after {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(20,17,28,.92) 0%, rgba(20,17,28,.55) 38%, rgba(20,17,28,0) 70%),
+    linear-gradient(0deg, var(--neo-bg) 0%, rgba(20,17,28,0) 42%);
+}
+/* Text: the old one leaves fast, the new one rises in after the image */
+.neo-hero__slide .neo-hero__body {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.neo-hero__slide.is-active .neo-hero__body {
+  opacity: 1;
+  transform: none;
+  transition: opacity .7s ease .5s, transform .8s cubic-bezier(.2,.7,.2,1) .5s;
+}
+.neo-hero__slide.is-leaving .neo-hero__body { opacity: 0; transform: none; }
+.neo-hero__body {
+  position: absolute;
+  left: var(--neo-gutter, 3.3%);
+  bottom: calc(6vh + 5.5em);
+  width: min(38em, 88vw);
+  z-index: 2;
+  font-size: clamp(15px, 1.15vw, 19px);
+}
+.neo-hero__logo {
+  display: block;
+  max-width: min(26em, 80vw);
+  max-height: 9.5em;
+  object-fit: contain;
+  object-position: left bottom;
+  margin-bottom: .8em;
+  filter: drop-shadow(0 6px 30px rgba(0,0,0,.6));
+}
+.neo-hero__title {
+  font-size: clamp(2.2rem, 5.4vw, 4.6rem);
+  line-height: .98;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  margin: 0 0 .3em;
+  text-shadow: 0 4px 30px rgba(0,0,0,.5);
+}
+.neo-hero__meta {
+  display: flex; flex-wrap: wrap; gap: .5em 1em;
+  color: #e7e1f1;
+  font-size: .95em;
+  margin-bottom: .9em;
+}
+.neo-hero__meta .neo-chip {
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 5px;
+  padding: 0 .4em;
+  font-size: .9em;
+}
+.neo-hero__meta .neo-score { color: var(--neo-amber); font-weight: 700; }
+.neo-hero__overview {
+  font-size: 1.08em;
+  line-height: 1.55;
+  color: #ddd6ea;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0 0 1.4em;
+  max-width: 60ch;
+}
+.neo-hero__actions { display: flex; gap: .7em; flex-wrap: wrap; }
+.neo-btn {
+  display: inline-flex; align-items: center; gap: .45em;
+  font: inherit; font-weight: 700; font-size: 1.02em;
+  padding: .75em 1.5em .75em 1.2em;
+  border-radius: var(--neo-radius-ctl);
+  border: 0; cursor: pointer;
+  text-decoration: none;
+  transition: background-color .15s, transform .15s;
+}
+.neo-btn .material-icons { font-size: 1.5em; }
+.neo-btn--play { background: var(--neo-amber); color: var(--neo-amber-ink); }
+.neo-btn--play:hover { background: #ffc85c; }
+.neo-btn--info { background: rgba(255,255,255,.16); color: #fff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.neo-btn--info:hover { background: rgba(255,255,255,.26); }
+.neo-btn:active { transform: scale(.97); }
+.neo-btn:focus-visible { outline: 3px solid #fff !important; outline-offset: 3px; }
+
+/* Dots sit in the text column under the buttons; 24px hit area, 4px visible bar */
+.neo-hero__dots {
+  position: absolute; z-index: 5;
+  left: var(--neo-gutter, 3.3%);
+  bottom: calc(6vh + 2.2em);
+  display: flex; gap: 2px;
+}
+.neo-hero__dot {
+  position: relative;
+  width: 34px; height: 24px; border: 0; padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: width .3s var(--neo-ease);
+}
+.neo-hero__dot::before {
+  content: "";
+  position: absolute; left: 4px; right: 4px; top: 10px; height: 4px;
+  border-radius: 4px;
+  background: rgba(255,255,255,.32);
+  transition: background-color .2s;
+}
+.neo-hero__dot:hover::before { background: rgba(255,255,255,.6); }
+.neo-hero__dot.is-active { width: 54px; }
+.neo-hero__dot.is-active::before { background: var(--neo-amber); }
+.neo-hero__dot:focus-visible { outline: 2px solid #fff !important; outline-offset: 0; border-radius: 6px; }
+
+/* Home: rows tuck under the hero, header floats above */
+.neo-has-hero .homeSectionsContainer,
+.neo-has-hero .sections { position: relative; z-index: 3; }
+
+.layout-mobile .neo-hero { height: 66vh; min-height: 380px; margin-bottom: -3vh; }
+.layout-mobile .neo-hero__body { bottom: calc(3vh + 4.2em); font-size: 15px; }
+.layout-mobile .neo-hero__dots { bottom: calc(3vh + 1.2em); }
+.layout-mobile .neo-hero__overview { -webkit-line-clamp: 2; font-size: .95em; }
+.layout-mobile .neo-hero__img::after {
+  background: linear-gradient(0deg, var(--neo-bg) 4%, rgba(20,17,28,.55) 45%, rgba(20,17,28,.1) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Calm fades only: no zoom, no slide-up */
+  .neo-hero__slide.is-active { transition: opacity .5s ease !important; }
+  .neo-hero__slide .neo-hero__body, .neo-hero__slide.is-active .neo-hero__body { transform: none !important; transition: opacity .4s ease !important; }
+  .neo-hero__img, .cardScalable, .neo-hero__dot { transition: none !important; }
+  .neo-hero__img { transform: none !important; }
+  .card:hover .cardScalable, .card:focus .cardScalable { transform: none !important; }
+}

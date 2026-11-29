@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Neo</title>
+</head>
+<body>
+    <div id="neoConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+        <div data-role="content">
+            <div class="content-primary">
+                <form id="neoConfigForm">
+                    <div class="sectionTitleContainer flex align-items-center">
+                        <h2 class="sectionTitle">Neo</h2>
+                    </div>
+                    <p>Changes apply to every web client and to the Jellyfin apps for Android and iOS after they reload. Native apps (Android TV, Swiftfin, Infuse, Kodi) are not affected.</p>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="EnableTheme" type="checkbox" is="emby-checkbox" />
+                            <span>Use the Neo look</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">Colors, cards, detail pages, dialogs and the login screen.</div>
+                    </div>
+
+                    <div class="checkboxContainer checkboxContainer-withDescription">
+                        <label class="emby-checkbox-label">
+                            <input id="EnableHero" type="checkbox" is="emby-checkbox" />
+                            <span>Show featured titles on the home screen</span>
+                        </label>
+                        <div class="fieldDescription checkboxFieldDescription">A large banner with random movies and shows that have a backdrop image. Turn this off if you already use another banner plugin.</div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="HeroExcludePattern">Libraries left out of the banner</label>
+                        <input id="HeroExcludePattern" type="text" is="emby-input" />
+                        <div class="fieldDescription">Libraries whose name matches this pattern never appear in the banner. Separate names with |, for example: Kids|Home videos</div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="HeroRotateSeconds">Seconds per title</label>
+                        <input id="HeroRotateSeconds" type="number" is="emby-input" min="0" max="120" />
+                        <div class="fieldDescription">0 stops automatic changes. The banner always pauses while the pointer or focus is on it.</div>
+                    </div>
+
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="HeroMaxItems">Titles in the banner</label>
+                        <input id="HeroMaxItems" type="number" is="emby-input" min="1" max="20" />
+                    </div>
+
+                    <div>
+                        <button is="emby-button" type="submit" class="raised button-submit block emby-button">
+                            <span>Save</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+            (function () {
+                var pluginId = '310b1e71-7683-46fc-b6ff-9985a7628a06';
+                var page = document.querySelector('#neoConfigPage');
+
+                function load() {
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(pluginId).then(function (c) {
+                        page.querySelector('#EnableTheme').checked = c.EnableTheme;
+                        page.querySelector('#EnableHero').checked = c.EnableHero;
+                        page.querySelector('#HeroExcludePattern').value = c.HeroExcludePattern || '';
+                        page.querySelector('#HeroRotateSeconds').value = c.HeroRotateSeconds;
+                        page.querySelector('#HeroMaxItems').value = c.HeroMaxItems;
+                        Dashboard.hideLoadingMsg();
+                    });
+                }
+
+                page.addEventListener('pageshow', load);
+
+                page.querySelector('#neoConfigForm').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var pattern = page.querySelector('#HeroExcludePattern').value;
+                    try { new RegExp(pattern, 'i'); } catch (err) {
+                        Dashboard.alert('The pattern for left-out libraries is not valid: ' + err.message);
+                        return false;
+                    }
+                    Dashboard.showLoadingMsg();
+                    ApiClient.getPluginConfiguration(pluginId).then(function (c) {
+                        c.EnableTheme = page.querySelector('#EnableTheme').checked;
+                        c.EnableHero = page.querySelector('#EnableHero').checked;
+                        c.HeroExcludePattern = pattern;
+                        c.HeroRotateSeconds = Math.max(0, parseInt(page.querySelector('#HeroRotateSeconds').value, 10) || 0);
+                        c.HeroMaxItems = Math.min(20, Math.max(1, parseInt(page.querySelector('#HeroMaxItems').value, 10) || 6));
+                        ApiClient.updatePluginConfiguration(pluginId, c).then(function (result) {
+                            Dashboard.processPluginConfigurationUpdateResult(result);
+                        });
+                    });
+                    return false;
+                });
+            })();
+        </script>
+    </div>
+</body>
+</html>
