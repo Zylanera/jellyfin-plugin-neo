@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "guid": "310b1e71-7683-46fc-b6ff-9985a7628a06",
+    "versions": [
+      {
+        "version": "1.0.0.0",
+        "changelog": "First release.\n\n- Streaming-style theme for the whole web client\n- Featured banner on the home screen with crossfade, Play/Resume and Details\n- Settings page: turn theme or banner off, leave libraries out, timing and count",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/Zylanera/jellyfin-plugin-neo/releases/download/v1.0.0/neo_1.0.0.0.zip",
+        "checksum": "8675b25eef6dc323d4ed1371455c621e",
+        "timestamp": "2026-11-29T19:36:08Z"
+      }
+    ],
+    "name": "Neo",
+    "description": "Streaming-style theme for the Jellyfin web client, with a featured hero on the home screen.",
+    "overview": "Streaming-style theme with a featured hero",
+    "owner": "Zylanera",
+    "category": "General"
+  }
+]
