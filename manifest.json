@@ -3,6 +3,14 @@
     "guid": "310b1e71-7683-46fc-b6ff-9985a7628a06",
     "versions": [
       {
+        "version": "1.0.1.0",
+        "changelog": "Fix: the picture stayed dark during video playback.\n\n- Video is visible again in the player\n- Slider thumbs use the theme color in Firefox too",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/Zylanera/jellyfin-plugin-neo/releases/download/v1.0.1/neo_1.0.1.0.zip",
+        "checksum": "3af4558769d6108f8af89f01754ae348",
+        "timestamp": "2026-12-01T17:50:59Z"
+      },
+      {
         "version": "1.0.0.0",
         "changelog": "First release.\n\n- Streaming-style theme for the whole web client\n- Featured banner on the home screen with crossfade, Play/Resume and Details\n- Settings page: turn theme or banner off, leave libraries out, timing and count",
         "targetAbi": "12.0.0.0",
